@@ -3,6 +3,8 @@ import { motion } from 'framer-motion'
 import { Users, Search, Filter } from 'lucide-react'
 import { getStableValue } from '../lib/random'
 import { committeeTemplates } from '../lib/data'
+import { sponsoredCommittees, DONATE_URL } from '../lib/site'
+import { track } from '../lib/track'
 
 interface Committee {
   id: number
@@ -11,6 +13,7 @@ interface Committee {
   cadence: string
   progress: number
   nextMeeting: string
+  sponsor?: string
 }
 
 export default function Committees() {
@@ -19,7 +22,15 @@ export default function Committees() {
 
   // Generate stable committee data
   const committees: Committee[] = useMemo(() => {
-    const generated: Committee[] = []
+    const generated: Committee[] = sponsoredCommittees.map((c, i) => ({
+      id: 1000 + i,
+      name: c.name,
+      status: 'Under review',
+      cadence: 'Perpetual',
+      progress: 99,
+      nextMeeting: 'Indefinitely',
+      sponsor: c.sponsor,
+    }))
     for (let i = 0; i < 20; i++) {
       const prefix =
         committeeTemplates.prefixes[
@@ -134,7 +145,16 @@ export default function Committees() {
 
       {/* Results count */}
       <p className="text-xs font-mono text-gray-500 mb-4">
-        SHOWING {filteredCommittees.length} OF {committees.length} COMMITTEES
+        SHOWING {filteredCommittees.length} OF {committees.length} COMMITTEES •{' '}
+        <a
+          href={DONATE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-ops-yellow hover:underline"
+          onClick={() => track('donate_click', { location: 'committees' })}
+        >
+          SPONSOR A COMMITTEE
+        </a>
       </p>
 
       {/* Committee cards grid */}
@@ -142,11 +162,18 @@ export default function Committees() {
         {filteredCommittees.map((committee, index) => (
           <motion.div
             key={committee.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            animate={{ y: 0 }}
             transition={{ delay: index * 0.05 }}
-            className="bg-ops-dark border border-ops-border rounded-lg p-4 hover:border-ops-green transition-colors"
+            className={`bg-ops-dark border rounded-lg p-4 hover:border-ops-green transition-colors ${
+              committee.sponsor ? 'border-ops-yellow' : 'border-ops-border'
+            }`}
           >
+            {committee.sponsor && (
+              <p className="text-[10px] font-mono text-ops-yellow mb-2">
+                ★ SPONSORED BY {committee.sponsor.toUpperCase()}
+              </p>
+            )}
             {/* Committee name */}
             <h3 className="text-sm font-mono text-gray-100 mb-3 line-clamp-2 min-h-[2.5rem]">
               {committee.name}

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
+import { Analytics } from '@vercel/analytics/react'
 import TopBar from './components/TopBar'
 import Sidebar from './components/Sidebar'
 import Footer from './components/Footer'
@@ -8,36 +8,29 @@ import StatementGenerator from './components/StatementGenerator'
 import ConcernDashboard from './components/ConcernDashboard'
 import Committees from './components/Committees'
 import About from './components/About'
+import Faq from './components/Faq'
 import Support from './components/Support'
+import FundedCertificate from './components/FundedCertificate'
 
 function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
-    // Smooth scroll behavior for anchor links
-    const handleAnchorClick = (e: Event) => {
-      e.preventDefault()
-      const anchor = e.currentTarget as HTMLAnchorElement
+    // Smooth scroll for in-page anchor links (delegated, so it covers late-rendered links too)
+    const onClick = (e: MouseEvent) => {
+      const anchor = (e.target as HTMLElement).closest('a[href^="#"]')
+      if (!anchor) return
       const href = anchor.getAttribute('href')
-      if (href) {
-        const target = document.querySelector(href)
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          setMobileMenuOpen(false)
-        }
+      const target = href && href.length > 1 ? document.querySelector(href) : null
+      if (target) {
+        e.preventDefault()
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        history.replaceState(null, '', href)
+        setMobileMenuOpen(false)
       }
     }
-
-    const anchors = document.querySelectorAll('a[href^="#"]')
-    anchors.forEach(anchor => {
-      anchor.addEventListener('click', handleAnchorClick)
-    })
-
-    return () => {
-      anchors.forEach(anchor => {
-        anchor.removeEventListener('click', handleAnchorClick)
-      })
-    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
   }, [])
 
   return (
@@ -45,73 +38,29 @@ function App() {
       <TopBar />
 
       <div className="flex pt-16">
-        <Sidebar
-          isOpen={mobileMenuOpen}
-          onToggle={() => setMobileMenuOpen(!mobileMenuOpen)}
-        />
+        <Sidebar isOpen={mobileMenuOpen} onToggle={() => setMobileMenuOpen(!mobileMenuOpen)} />
 
-        <main className="flex-1 ml-0 lg:ml-64 transition-all duration-300">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <Overview />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              <StatementGenerator />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <ConcernDashboard />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              <Committees />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-            >
-              <About />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-            >
-              <Support />
-            </motion.div>
+        <main className="flex-1 ml-0 lg:ml-64 min-w-0">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 [&>section]:scroll-mt-20">
+            <Overview />
+            <StatementGenerator />
+            <ConcernDashboard />
+            <Committees />
+            <Faq />
+            <About />
+            <Support />
           </div>
 
           <Footer />
         </main>
       </div>
 
-      {/* Mobile menu overlay */}
       {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-30 lg:hidden"
-          onClick={() => setMobileMenuOpen(false)}
-        />
+        <div className="fixed inset-0 bg-black bg-opacity-50 z-30 lg:hidden" onClick={() => setMobileMenuOpen(false)} />
       )}
+
+      <FundedCertificate />
+      <Analytics />
     </div>
   )
 }

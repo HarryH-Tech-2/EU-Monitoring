@@ -5,11 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-og-image.mjs && tsc && vite build",
+    "build": "node scripts/generate-og-image.mjs && tsc && tsc -p tsconfig.api.json && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "generate-og": "node scripts/generate-og-image.mjs"
+    "generate-og": "node scripts/generate-og-image.mjs",
+    "typecheck": "tsc && tsc -p tsconfig.api.json"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/og": "^1.1.0",
     "framer-motion": "^10.16.16",
     "lucide-react": "^0.294.0",
     "react": "^18.2.0",

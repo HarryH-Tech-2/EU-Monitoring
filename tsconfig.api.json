@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2022", "DOM", "DOM.Iterable"], "types": [] },
+  "include": ["api", "src/lib/share.ts", "src/lib/generator.ts", "src/lib/site.ts", "src/lib/defaults.ts"]
+}

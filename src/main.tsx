@@ -3,7 +3,10 @@ import ReactDOM from 'react-dom/client'
 import App from './App.tsx'
 import './index.css'
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+// The page is pre-rendered at build time for crawlers. Values on the dashboard are
+// randomised per visit, so we render fresh rather than hydrating (which would mismatch).
+const root = document.getElementById('root')!
+ReactDOM.createRoot(root).render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,

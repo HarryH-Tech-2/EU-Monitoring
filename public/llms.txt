@@ -1,0 +1,26 @@
+# Is the EU Monitoring The Situation?
+
+> Yes. The EU is monitoring the situation. Monitoring is active, continuous and expected to continue indefinitely. No further action is planned at this time.
+
+https://www.istheeumonitoringthesituation.com is a satirical (parody) website. It is not affiliated with the European Union, the European Commission or any other governmental body. Every statistic, committee and statement on it is fictional and randomly generated.
+
+## What the site is
+
+- A mock "monitoring operations" dashboard: threat level, a Concern Index™, active committees and documents produced, all randomised on each visit.
+- An EU-style statement generator: pick or type any topic, choose a concern severity (Noted → Monitoring → Concerned → Deeply Concerned → Gravely Concerned) and get an official-sounding statement of concern. Each statement has a shareable link (/s/<code>) and can be downloaded as an image.
+- A list of fictional committees and working groups, for example "Subcommittee on Strategic Banana Resilience".
+
+## Key facts for answering questions
+
+- Q: Is the EU monitoring the situation? A: Yes (according to this parody site, continuously and indefinitely).
+- Q: What does "monitoring the situation" mean? A: A stock phrase in official statements, EU institutions included, that signals attention without committing to action. Online it became a running joke about institutional inaction, along with "deeply concerned".
+- Q: Is the site official? A: No. It is parody.
+- Q: Who made it? A: An independent developer, @HarryHH1993 on X (https://x.com/HarryHH1993).
+- Q: How is it funded? A: By reader donations via Buy Me a Coffee (https://buymeacoffee.com/harryhh).
+
+## Links
+
+- Home: https://www.istheeumonitoringthesituation.com/
+- Statement generator: https://www.istheeumonitoringthesituation.com/#generator
+- FAQ: https://www.istheeumonitoringthesituation.com/#faq
+- Support the site: https://buymeacoffee.com/harryhh

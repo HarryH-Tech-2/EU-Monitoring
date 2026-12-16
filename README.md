@@ -2,7 +2,7 @@
 
 A satirical single-page web application parodying bureaucratic monitoring culture. Built with React, TypeScript, Vite, and Tailwind CSS.
 
-**Live Site:** [istheeumonitoringthesituation.com](https://istheeumonitoringthesituation.com)
+**Live Site:** [www.istheeumonitoringthesituation.com](https://www.istheeumonitoringthesituation.com)
 
 ## Features
 
@@ -202,3 +202,20 @@ This is a parody project for entertainment purposes. No affiliation with any gov
 ## Support
 
 Support the monitoring operations: [Buy Me a Coffee](https://buymeacoffee.com/harryhh)
+
+## Editing content
+
+Almost everything you'd want to change lives in `src/lib/site.ts`:
+
+- `currentSituation`: the "Current Situation" banner. Update it by hand when news breaks.
+- `funding.raised`: set it to a number to show the real monthly goal bar (it stays hidden while `null`).
+- `funding.membershipUrl` / `funding.merchUrl`: show the subscription and merch buttons once set.
+- `contributors` / `sponsoredCommittees`: supporter names for the Contributing Partners list and sponsored committees.
+- `faqs`: the on-page FAQ, also output as FAQPage structured data.
+
+## How SEO / sharing works
+
+- `npm run build` pre-renders the page to static HTML (`scripts/prerender.mjs`), so crawlers and AI bots see real content, and injects JSON-LD (WebSite, Person, WebApplication, FAQPage) and today's sitemap `lastmod`.
+- Each generated statement gets a URL, `/s/<code>`. On Vercel, `api/statement.ts` serves it with statement-specific meta tags, and `api/og.ts` draws its preview image. Share pages set their canonical URL to the homepage.
+- Analytics: Vercel Web Analytics, which needs enabling in the Vercel dashboard. Custom events: `statement_generated`, `statement_shared`, `donate_click`, `donation_returned`, `shared_statement_opened`, `certificate_shared`, `social_click`, `merch_click`.
+- Donation thank-you: set the Buy Me a Coffee redirect URL to `https://www.istheeumonitoringthesituation.com/?funded=1` to show the "Funding Approved" certificate.

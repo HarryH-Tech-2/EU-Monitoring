@@ -57,7 +57,7 @@ export default function ConcernDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         {/* Concern Index */}
         <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
+          initial={{ scale: 0.95 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5 }}
           className="bg-ops-dark border border-ops-border rounded-lg p-6 text-center"
@@ -79,7 +79,7 @@ export default function ConcernDashboard() {
 
         {/* Monitoring Intensity */}
         <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
+          initial={{ scale: 0.95 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.1 }}
           className="bg-ops-dark border border-ops-border rounded-lg p-6 text-center"
@@ -96,7 +96,7 @@ export default function ConcernDashboard() {
 
         {/* Last Updated */}
         <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
+          initial={{ scale: 0.95 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
           className="bg-ops-dark border border-ops-border rounded-lg p-6 text-center"
@@ -120,7 +120,7 @@ export default function ConcernDashboard() {
             {directorateData.map((dir, index) => (
               <motion.div
                 key={dir.name}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.1 }}
               >
@@ -177,7 +177,7 @@ export default function ConcernDashboard() {
         {badges.map((badge, index) => (
           <motion.div
             key={badge.label}
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: index * 0.1 + 0.5 }}
             className={`border ${badge.color} rounded-lg px-4 py-2 flex items-center space-x-2`}

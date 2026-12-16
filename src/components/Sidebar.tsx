@@ -5,6 +5,7 @@ import {
   Users,
   Info,
   Coffee,
+  HelpCircle,
   Menu,
   X,
 } from 'lucide-react'
@@ -19,8 +20,9 @@ const navItems = [
   { id: 'generator', label: 'Statement Gen', icon: FileText },
   { id: 'dashboard', label: 'Concern Index', icon: BarChart3 },
   { id: 'committees', label: 'Committees', icon: Users },
+  { id: 'faq', label: 'FAQ', icon: HelpCircle },
   { id: 'about', label: 'About', icon: Info },
-  { id: 'support', label: 'Support', icon: Coffee },
+  { id: 'support', label: 'Fund the Monitors', icon: Coffee },
 ]
 
 export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
@@ -44,7 +46,7 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
           lg:translate-x-0
         `}
       >
-        <nav className="p-4 space-y-2">
+        <nav className="p-4 space-y-2" aria-label="Sections">
           {navItems.map((item) => {
             const Icon = item.icon
             return (

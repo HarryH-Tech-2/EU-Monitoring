@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { getStableValue } from '../lib/random'
 import { liveFeedMessages } from '../lib/data'
+import { currentSituation, directAnswer } from '../lib/site'
 
 export default function Overview() {
   const [currentFeedIndex, setCurrentFeedIndex] = useState(0)
@@ -65,16 +66,35 @@ export default function Overview() {
   return (
     <section id="overview" className="space-y-6">
       <div className="ops-panel ops-glow">
-        <div className="flex items-center space-x-3 mb-6">
-          <Activity className="text-ops-green" size={32} />
+        <div className="flex items-start space-x-3 mb-4">
+          <Activity className="text-ops-green mt-1 flex-shrink-0" size={32} />
           <div>
-            <h2 className="text-3xl font-mono font-bold text-ops-green">
+            <h1 className="text-2xl sm:text-3xl font-mono font-bold text-ops-green">
               IS THE EU MONITORING THE SITUATION?
-            </h2>
+            </h1>
             <p className="text-gray-400 text-sm mt-1">
               A public service dedicated to monitoring. Not resolving.
             </p>
           </div>
+        </div>
+
+        {/* Direct answer — the first thing people and answer engines read */}
+        <div className="mb-6 border-l-4 border-ops-green pl-4">
+          <p className="text-4xl sm:text-5xl font-mono font-bold text-ops-green tracking-tight">YES.</p>
+          <p className="text-gray-200 mt-2 max-w-3xl leading-relaxed">{directAnswer}</p>
+        </div>
+
+        {/* Current situation */}
+        <div className="mb-6 bg-ops-dark border border-ops-amber rounded-lg p-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-mono">
+          <span className="text-xs text-ops-amber font-bold whitespace-nowrap">CURRENT SITUATION</span>
+          <span className="text-gray-100 font-bold">{currentSituation.headline}</span>
+          <span className="text-xs text-gray-400 flex-1">{currentSituation.note}</span>
+          <span className="text-xs whitespace-nowrap">
+            STATUS: <span className="text-ops-green font-bold">{currentSituation.status}</span>
+          </span>
+          <time dateTime={currentSituation.updated} className="text-xs text-gray-500 whitespace-nowrap">
+            UPDATED {currentSituation.updated}
+          </time>
         </div>
 
         {/* Status tiles grid */}
@@ -84,8 +104,8 @@ export default function Overview() {
             return (
               <motion.div
                 key={tile.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ scale: 0.96 }}
+                animate={{ scale: 1 }}
                 transition={{ delay: index * 0.1 }}
                 className="bg-ops-dark border border-ops-border rounded-lg p-4 hover:border-ops-green transition-colors"
               >
@@ -113,7 +133,7 @@ export default function Overview() {
             </span>
           </div>
           <div className="h-12 relative">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.p
                 key={currentFeedIndex}
                 initial={{ opacity: 0, y: 20 }}
